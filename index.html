@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shinchan - Homepage</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "Comic Sans MS", "Chiller", cursive, sans-serif;
+        line-height: 1.6;
+        background-color: #b3cde4;
+        color: #cc5377;
+      }
+
+      header {
+        background-color: pink;
+        padding: 20px 0;
+        text-align: center;
+        border-bottom: 5px solid #ff6b6b;
+      }
+      h1.main-title {
+        color: white;
+        text-shadow: 2px 2px 4px #000000;
+        font-size: 2.5em;
+        margin-bottom: 10px;
+      }
+      .static-time {
+        background-color: yellow;
+        padding: 5px 10px;
+        border-radius: 15px;
+        display: inline-block;
+        font-weight: bold;
+      }
+
+      .container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+        padding: 20px;
+      }
+      .container img {
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        transition: transform 0.3s ease;
+      }
+      .container img:hover {
+        transform: scale(1.05);
+      }
+
+      .banner-container {
+        width: 100%;
+        max-width: 1000px;
+        margin: 0 auto 20px;
+      }
+      .banner-container img {
+        width: 100%;
+        height: auto;
+        border-radius: 15px;
+      }
+
+      .intro-text {
+        text-align: center;
+        margin: 20px 0;
+        color: purple;
+        text-decoration: underline;
+      }
+      .sub-title {
+        color: blue;
+        font-style: italic;
+      }
+
+      #media {
+        margin: 30px auto;
+        text-align: center;
+      }
+      video {
+        max-width: 80%;
+        border-radius: 15px;
+        border: 3px solid white;
+      }
+
+      #characters {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 30px;
+        padding: 20px;
+        margin-bottom: 40px;
+      }
+      .character-card {
+        background-color: white;
+        padding: 15px;
+        border-radius: 20px;
+        width: 200px;
+        text-align: center;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        border: 2px solid #ffeb3b;
+        transition: all 0.3s ease;
+      }
+      .character-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(255, 215, 0, 0.3);
+      }
+      .character-card img {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        display: flex;
+        align-items: flex-start;
+        margin: 10px auto;
+      }
+      .character-card p.name {
+        font-weight: bold;
+        color: #e91e63;
+        margin-bottom: 10px;
+      }
+      .character-card p.introduce {
+        font-size: 0.9em;
+        color: #555;
+        font-weight: normal;
+      }
+
+      form-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        background-color: rgba(255, 255, 255, 0.8);
+        padding: 30px;
+        border-radius: 20px;
+        max-width: 500px;
+        margin: 0 auto 40px;
+        border: 3px dashed #9c27b0;
+      }
+      form-container h1 {
+        color: #9c27b0;
+        margin-bottom: 20px;
+      }
+      form-container label {
+        display: block;
+        margin: 15px 0 5px;
+        font-weight: bold;
+        color: #333;
+      }
+      form-container input[type="text"],
+      form-container input[type="email"],
+      form-container input[type="date"],
+      form-container select,
+      form-container textarea {
+        width: 80%;
+        padding: 10px;
+        margin-bottom: 10px;
+        border: 2px solid #ff9800;
+        border-radius: 10px;
+        font-family: inherit;
+      }
+      form-container button {
+        background-color: #4caf50;
+        color: white;
+        padding: 12px 30px;
+        border: none;
+        border-radius: 15px;
+        cursor: pointer;
+        font-size: 1.1em;
+        margin-top: 20px;
+        box-shadow: 0 4px 0 #388e3c;
+      }
+      form-container button:hover {
+        background-color: #388e3c;
+        transform: translateY(2px);
+        box-shadow: 0 2px 0 #388e3c;
+      }
+
+      footer {
+        text-align: center;
+        padding: 20px;
+        background-color: #333;
+        color: white;
+        font-size: 18px;
+      }
+      footer a {
+        color: yellow;
+        text-decoration: none;
+      }
+      footer a:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <p class="static-time">05/04/2025, 17:16</p>
+      <h1 class="main-title">Shinchan - Homepage</h1>
+    </header>
+
+    <div class="banner-container">
+      <img src="assets/shin-chan-banner.jpg" alt="Shinchan Banner" />
+    </div>
+
+    <div class="intro-text">
+      <p>Shinchan: Shiro and the Coal Town Game</p>
+      <p class="sub-title">Characters</p>
+      <p class="sub-title">Who's your favourite?</p>
+    </div>
+
+    <h1 style="text-align: center; color: #e91e63">
+      Shinchan: Shiro and the Coal Town
+    </h1>
+    <h2 style="text-align: center; color: #673ab7">
+      (Available on: Nintendo Switch and Windows PC)
+    </h2>
+
+    <section id="media">
+      <video controls>
+        <source src="assets/shinchan-and-the-coal-town.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+    </section>
+
+    <h1 style="text-align: center; margin-top: 40px">The Characters</h1>
+
+    <div id="characters">
+      <div class="character-card">
+        <p class="name">Shinnosuke Nohara (Shinchan)</p>
+        <img src="assets/character-shinchan.png" alt="Shinchan" />
+        <p class="introduce">
+          The mischievous 5-year-old protagonist known for his hilarious antics
+          and love of choco chips.
+        </p>
+      </div>
+
+      <div class="character-card">
+        <p class="name">Misae Nohara (Mom)</p>
+        <img src="assets/character-misae.webp" alt="Misae Nohara" />
+        <p class="introduce">
+          Shinchan’s short-tempered but loving mother, always trying to keep him
+          in line.
+        </p>
+      </div>
+
+      <div class="character-card">
+        <p class="name">Hiroshi Nohara (Dad)</p>
+        <img src="assets/character-hiroshi.webp" alt="Hiroshi" />
+        <p class="introduce">
+          The laid-back father who works at a company and enjoys his evening
+          beer.
+        </p>
+      </div>
+
+      <div class="character-card">
+        <p class="name">Himawari (Sister)</p>
+        <img src="assets/character-himawari.png" alt="Himawari" />
+        <p class="introduce">
+          The youngest of the Noharas. Loves shiny objects and brand name goods.
+          Smiles sideways, like Shinchan.
+        </p>
+      </div>
+
+      <div class="character-card">
+        <p class="name">Yukino Nohara (Shiro)</p>
+        <img src="assets/character-shiro.png" alt="Shiro" />
+        <p class="introduce">
+          The family dog — small, fluffy, and sometimes the most sensible member
+          of the household.
+        </p>
+      </div>
+
+      <div class="character-card">
+        <p class="name">Toru Kazama</p>
+        <img src="assets/character-toru-kazama.webp" alt="Toru Kazama" />
+        <p class="introduce">
+          The smart and responsible friend of Shinchan, often the voice of
+          reason in the group.
+        </p>
+      </div>
+    </div>
+
+    <form-container>
+      <h1>Who's your favorite?</h1>
+
+      <label for="fav-character">Who's your favorite character?</label>
+      <select id="fav-character" name="fav-character">
+        <option value="shinchan">Shinchan</option>
+        <option value="misae">Misae Nohara</option>
+        <option value="hiroshi">Hiroshi Nohara</option>
+        <option value="himawari">Himawari</option>
+        <option value="shiro">Yukino Nohara (Shiro)</option>
+        <option value="toru">Toru Kazama</option>
+      </select>
+
+      <label for="other-character"
+        >Character not in the list? Write their name below:</label
+      >
+      <input
+        type="text"
+        id="other-character"
+        placeholder="Enter character name"
+      />
+
+      <label for="reasons">State your reasons in a couple of lines...</label>
+      <textarea
+        id="reasons"
+        rows="5"
+        cols="30"
+        placeholder="Enter your reasons"
+      ></textarea>
+
+      <h1>Tell us a bit more about yourself</h1>
+
+      <label for="user-name">Your name:</label>
+      <input type="text" id="user-name" placeholder="Enter your name" />
+
+      <label>Your Gender:</label>
+      <input type="radio" id="male" name="gender" value="male" />
+      <label for="male">Male</label>
+      <input type="radio" id="female" name="gender" value="female" />
+      <label for="female">Female</label>
+
+      <label for="dob">Your Date of Birth:</label>
+      <input type="date" id="dob" />
+
+      <label for="email">Your Email:</label>
+      <input type="email" id="email" placeholder="Enter your email" />
+
+      <button type="submit">Submit</button>
+    </form-container>
+
+    <footer>
+      <p>&copy; 2025 Programming4</p>
+      <p>
+        Get in touch with us:
+        <a href="mailto:shinchan-lovers@justlearninghtml.com"
+          >shinchan-lovers@justlearninghtml.com</a
+        >
+      </p>
+    </footer>
+  </body>
+</html>
