@@ -5,30 +5,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Shinchan - Homepage</title>
     <style>
-      * {
-        box-sizing: border-box;
+      body {
         margin: 0;
         padding: 0;
-      }
-      body {
-        font-family: "Comic Sans MS", "Chiller", cursive, sans-serif;
+        font-family: "Comic Sans MS", cursive, sans-serif;
         line-height: 1.6;
         background-color: #b3cde4;
         color: #cc5377;
       }
 
       header {
-        background-color: pink;
+        background: pink;
         padding: 20px 0;
         text-align: center;
         border-bottom: 5px solid #ff6b6b;
+        position: relative;
       }
-      h1.main-title {
+
+      .main-title {
         color: white;
-        text-shadow: 2px 2px 4px #000000;
+        text-shadow: 2px 2px 4px #000;
         font-size: 2.5em;
         margin-bottom: 10px;
       }
+
       .static-time {
         background-color: yellow;
         padding: 5px 10px;
@@ -37,32 +37,18 @@
         font-weight: bold;
       }
 
-      .container {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: 20px;
-        flex-wrap: wrap;
-        padding: 20px;
-      }
-      .container img {
-        border-radius: 10px;
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-        transition: transform 0.3s ease;
-      }
-      .container img:hover {
-        transform: scale(1.05);
-      }
-
-      .banner-container {
-        width: 100%;
-        max-width: 1000px;
-        margin: 0 auto 20px;
-      }
       .banner-container img {
         width: 100%;
         height: auto;
         border-radius: 15px;
+        display: block;
+      }
+
+      .box {
+        background: white;
+        border-radius: 10px;
+        padding: 20px;
+        margin: 10px;
       }
 
       .intro-text {
@@ -71,62 +57,72 @@
         color: purple;
         text-decoration: underline;
       }
-      .sub-title {
-        color: blue;
-        font-style: italic;
-      }
 
       #media {
-        margin: 30px auto;
         text-align: center;
+        margin: 30px auto;
+        width: 80%;
       }
+
       video {
-        max-width: 80%;
-        border-radius: 15px;
+        max-width: 100%;
+        border-radius: 17px;
         border: 3px solid white;
       }
 
       #characters {
         display: flex;
-        justify-content: center;
         flex-wrap: wrap;
+        justify-content: center;
         gap: 30px;
         padding: 20px;
         margin-bottom: 40px;
       }
+
       .character-card {
-        background-color: white;
+        background: #fff;
         padding: 15px;
         border-radius: 20px;
         width: 200px;
         text-align: center;
+        /* 阴影效果 */
         box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
         border: 2px solid #ffeb3b;
         transition: all 0.3s ease;
       }
+
+      /* 卡片悬停效果 */
       .character-card:hover {
         transform: translateY(-5px);
         box-shadow: 0 8px 20px rgba(255, 215, 0, 0.3);
       }
+
+      /* 卡片里的图片 */
       .character-card img {
         width: 100px;
         height: 100px;
         border-radius: 50%;
-        display: flex;
-        align-items: flex-start;
         margin: 10px auto;
+        /* display: flex; */ /* 这个 display 是之前想用 Flex 布局居中留下的，其实不用也行 */
+        /* align-items: flex-start; */ /* 这个也是多余的 */
       }
+
+      /* 卡片里的名字 */
       .character-card p.name {
         font-weight: bold;
         color: #e91e63;
         margin-bottom: 10px;
       }
+
+      /* 卡片里的介绍 */
       .character-card p.introduce {
         font-size: 0.9em;
         color: #555;
-        font-weight: normal;
+        font-weight: normal; /* 这个 normal 其实是默认值，写出来是为了强调不要粗体 */
       }
 
+      /* Form 表单部分 */
+      /* 我自定义了一个标签选择器 form-container，虽然 W3C 说最好用 class，但这样写起来方便 */
       form-container {
         display: flex;
         flex-direction: column;
@@ -138,16 +134,22 @@
         margin: 0 auto 40px;
         border: 3px dashed #9c27b0;
       }
+
+      /* 表单里的标题 */
       form-container h1 {
         color: #9c27b0;
         margin-bottom: 20px;
       }
+
+      /* 表单标签 */
       form-container label {
         display: block;
         margin: 15px 0 5px;
         font-weight: bold;
         color: #333;
       }
+
+      /* 表单输入框 - 这里写得很长，因为要把所有 type 都列出来 */
       form-container input[type="text"],
       form-container input[type="email"],
       form-container input[type="date"],
@@ -159,7 +161,11 @@
         border: 2px solid #ff9800;
         border-radius: 10px;
         font-family: inherit;
+        /* 临时加个 outline: none; 去掉那个难看的蓝边 */
+        outline: none;
       }
+
+      /* 按钮样式 */
       form-container button {
         background-color: #4caf50;
         color: white;
@@ -171,12 +177,15 @@
         margin-top: 20px;
         box-shadow: 0 4px 0 #388e3c;
       }
+
+      /* 按钮悬停 */
       form-container button:hover {
         background-color: #388e3c;
         transform: translateY(2px);
         box-shadow: 0 2px 0 #388e3c;
       }
 
+      /* Footer 页脚 */
       footer {
         text-align: center;
         padding: 20px;
@@ -184,31 +193,40 @@
         color: white;
         font-size: 18px;
       }
+
+      /* 链接样式 */
       footer a {
         color: yellow;
         text-decoration: none;
       }
+
       footer a:hover {
         text-decoration: underline;
       }
+
+      /* TODO: 这个页面好像没有做响应式，手机上看可能会炸，回头再改吧 */
     </style>
   </head>
   <body>
     <header>
+      <!-- 这个时间本来想用 JS 自动更新的，但 JS 写太烂了，先写死吧 -->
       <p class="static-time">05/04/2025, 17:16</p>
       <h1 class="main-title">Shinchan - Homepage</h1>
     </header>
 
+    <!-- Banner 区域 -->
     <div class="banner-container">
       <img src="assets/shin-chan-banner.jpg" alt="Shinchan Banner" />
     </div>
 
+    <!-- 介绍文字 -->
     <div class="intro-text">
       <p>Shinchan: Shiro and the Coal Town Game</p>
       <p class="sub-title">Characters</p>
       <p class="sub-title">Who's your favourite?</p>
     </div>
 
+    <!-- 这里本来想用 CSS 控制标题样式，但试了几次没生效，干脆直接内联样式写死吧，省事 -->
     <h1 style="text-align: center; color: #e91e63">
       Shinchan: Shiro and the Coal Town
     </h1>
@@ -216,6 +234,7 @@
       (Available on: Nintendo Switch and Windows PC)
     </h2>
 
+    <!-- 媒体视频区 -->
     <section id="media">
       <video controls>
         <source src="assets/shinchan-and-the-coal-town.mp4" type="video/mp4" />
@@ -223,9 +242,12 @@
       </video>
     </section>
 
+    <!-- 角色标题 -->
     <h1 style="text-align: center; margin-top: 40px">The Characters</h1>
 
+    <!-- 角色列表 -->
     <div id="characters">
+      <!-- Shinchan Card -->
       <div class="character-card">
         <p class="name">Shinnosuke Nohara (Shinchan)</p>
         <img src="assets/character-shinchan.png" alt="Shinchan" />
@@ -235,6 +257,7 @@
         </p>
       </div>
 
+      <!-- Misae Card -->
       <div class="character-card">
         <p class="name">Misae Nohara (Mom)</p>
         <img src="assets/character-misae.webp" alt="Misae Nohara" />
@@ -244,6 +267,7 @@
         </p>
       </div>
 
+      <!-- Hiroshi Card -->
       <div class="character-card">
         <p class="name">Hiroshi Nohara (Dad)</p>
         <img src="assets/character-hiroshi.webp" alt="Hiroshi" />
@@ -253,6 +277,7 @@
         </p>
       </div>
 
+      <!-- Himawari Card -->
       <div class="character-card">
         <p class="name">Himawari (Sister)</p>
         <img src="assets/character-himawari.png" alt="Himawari" />
@@ -262,6 +287,7 @@
         </p>
       </div>
 
+      <!-- Shiro Card -->
       <div class="character-card">
         <p class="name">Yukino Nohara (Shiro)</p>
         <img src="assets/character-shiro.png" alt="Shiro" />
@@ -271,6 +297,7 @@
         </p>
       </div>
 
+      <!-- Toru Card -->
       <div class="character-card">
         <p class="name">Toru Kazama</p>
         <img src="assets/character-toru-kazama.webp" alt="Toru Kazama" />
@@ -281,6 +308,8 @@
       </div>
     </div>
 
+    <!-- 表单区域 -->
+    <!-- 这里用了一个自定义标签，虽然不规范，但这样写 CSS 选择器很方便，不用加点号了 -->
     <form-container>
       <h1>Who's your favorite?</h1>
 
@@ -331,13 +360,14 @@
       <button type="submit">Submit</button>
     </form-container>
 
+    <!-- Footer -->
     <footer>
       <p>&copy; 2025 Programming4</p>
       <p>
         Get in touch with us:
-        <a href="mailto:shinchan-lovers@justlearninghtml.com"
-          >shinchan-lovers@justlearninghtml.com</a
-        >
+        <a href="mailto:shinchan-lovers@justlearninghtml.com">
+          shinchan-lovers@justlearninghtml.com
+        </a>
       </p>
     </footer>
   </body>
